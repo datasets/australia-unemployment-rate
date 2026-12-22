@@ -1,0 +1,773 @@
+{
+  "name": "australia-unemployment-rate",
+  "title": "Australia Unemployment Rate by State since 1978",
+  "description": "Unemployment in Australia fell to 3.4% in October 2022, the lowest since monthly records began in 1978 and less than a third of its 11.2% peak in 1992. Monthly unemployment and participation rates for the country, each state and territory, and men and women.",
+  "keywords": [
+    "australia unemployment rate",
+    "unemployment rate by state australia",
+    "australian unemployment history",
+    "labour force participation rate australia",
+    "abs labour force",
+    "nsw unemployment rate",
+    "victoria unemployment rate",
+    "queensland unemployment rate"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International. Credit: Australian Bureau of Statistics.",
+      "path": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Australian Bureau of Statistics, Labour Force, Australia (monthly release)",
+      "path": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release"
+    },
+    {
+      "title": "Australian Bureau of Statistics, ABS Data API, Labour Force dataflow (LF)",
+      "path": "https://data.api.abs.gov.au/rest/data/ABS,LF,1.0.0/M13+M12.1+2+3.1599.10+20+30.AUS+1+2+3+4+5+6+7+8.M"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 50,
+    "gate": {
+      "resources": {
+        "national": {
+          "key": [
+            "date",
+            "sex",
+            "series"
+          ],
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "by-state": {
+          "key": [
+            "date",
+            "region",
+            "series"
+          ],
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "national",
+      "path": "data/national.csv",
+      "title": "Australia's monthly unemployment and participation rates since February 1978: all people, men and women",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "sex",
+          "series"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month the figure is for."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "All, Men or Women.",
+            "constraints": {
+              "enum": [
+                "All",
+                "Men",
+                "Women"
+              ]
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "How the ABS treats the figures: Seasonally adjusted (regular yearly patterns removed; the headline figure), Trend (seasonally adjusted, then smoothed) or Original (as surveyed). Compare like with like.",
+            "constraints": {
+              "enum": [
+                "Seasonally adjusted",
+                "Trend",
+                "Original"
+              ]
+            }
+          },
+          {
+            "name": "unemployment_rate",
+            "type": "number",
+            "description": "Unemployed people as a percentage of the labour force (people aged 15 and over who are working or looking for work)."
+          },
+          {
+            "name": "participation_rate",
+            "type": "number",
+            "description": "People working or looking for work as a percentage of all civilians aged 15 and over."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "The ABS's own warning about this unemployment rate, where it gives one: trend figures from April 2020 to March 2022, and a few original figures for the Northern Territory. Blank otherwise."
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-state",
+      "path": "data/by-state.csv",
+      "title": "Monthly unemployment and participation rates for Australia and each state and territory since February 1978",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "region",
+          "series"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month the figure is for."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Australia, or the state or territory. The two territories have no seasonally adjusted series, only trend and original.",
+            "constraints": {
+              "enum": [
+                "Australia",
+                "New South Wales",
+                "Victoria",
+                "Queensland",
+                "South Australia",
+                "Western Australia",
+                "Tasmania",
+                "Northern Territory",
+                "Australian Capital Territory"
+              ]
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "How the ABS treats the figures: Seasonally adjusted (regular yearly patterns removed; the headline figure), Trend (seasonally adjusted, then smoothed) or Original (as surveyed). Compare like with like.",
+            "constraints": {
+              "enum": [
+                "Seasonally adjusted",
+                "Trend",
+                "Original"
+              ]
+            }
+          },
+          {
+            "name": "unemployment_rate",
+            "type": "number",
+            "description": "Unemployed people as a percentage of the labour force (people aged 15 and over who are working or looking for work)."
+          },
+          {
+            "name": "participation_rate",
+            "type": "number",
+            "description": "People working or looking for work as a percentage of all civilians aged 15 and over."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "The ABS's own warning about this unemployment rate, where it gives one: trend figures from April 2020 to March 2022, and a few original figures for the Northern Territory. Blank otherwise."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "unemployment-since-1978",
+      "title": "Australia's unemployment rate peaked at 11.2% in 1992 and fell to a low of 3.4% in 2022",
+      "description": "Share of the labour force out of work each month since February 1978, seasonally adjusted. Dots mark the peak, the low, the worst month of 2020 and the latest month.",
+      "resources": [
+        "national"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "top": 5,
+          "right": 12,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": "datum.sex == 'All' && datum.series == 'Seasonally adjusted'"
+          },
+          {
+            "calculate": "toDate(datum.date)",
+            "as": "month"
+          },
+          {
+            "calculate": "toNumber(datum.unemployment_rate)",
+            "as": "rate"
+          },
+          {
+            "calculate": "utcyear(datum.month) == 2020 ? datum.rate : 0",
+            "as": "rate2020"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "rate",
+                "as": "peak"
+              },
+              {
+                "op": "min",
+                "field": "rate",
+                "as": "low"
+              },
+              {
+                "op": "max",
+                "field": "rate2020",
+                "as": "peak2020"
+              },
+              {
+                "op": "max",
+                "field": "month",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.rate == datum.peak ? 'peak' : datum.rate == datum.low ? 'low' : datum.rate2020 == datum.peak2020 ? 'covid' : ''",
+            "as": "kind0"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "nth"
+              }
+            ],
+            "groupby": [
+              "kind0"
+            ],
+            "sort": [
+              {
+                "field": "month",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.month) == toNumber(datum.latest) ? 'latest' : datum.nth == 1 ? datum.kind0 : ''",
+            "as": "kind"
+          },
+          {
+            "calculate": "format(datum.rate, '.1f') + '% in ' + utcFormat(datum.month, '%b %Y')",
+            "as": "label"
+          },
+          {
+            "calculate": "[format(datum.rate, '.1f') + '%', utcFormat(datum.month, '%b %Y')]",
+            "as": "label2"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "title": "Year",
+              "format": "%Y",
+              "tickCount": 10,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                12
+              ]
+            },
+            "axis": {
+              "title": "Unemployed, % of the labour force"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "month",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Unemployment rate, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind != ''"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 1,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "month",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Unemployment rate, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'peak'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 9,
+              "dy": -3,
+              "align": "left",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'low'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": 18,
+              "align": "center",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'covid'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 0,
+              "dy": -12,
+              "align": "center",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'latest'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dx": 4,
+              "dy": -28,
+              "align": "right",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label2",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "average-and-latest-by-state",
+      "title": "Unemployment has averaged 7.6% in Tasmania since 1978 and about 5% in the ACT",
+      "description": "Average rate since February 1978 against the latest month, for Australia, each state and both territories. All are the ABS trend series, the one it publishes for every place.",
+      "resources": [
+        "by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.series == 'Trend'"
+          },
+          {
+            "calculate": "toDate(datum.date)",
+            "as": "month"
+          },
+          {
+            "calculate": "toNumber(datum.unemployment_rate)",
+            "as": "rate"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "month",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.month) == toNumber(datum.latest) ? datum.rate : 0",
+            "as": "rate_now"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "rate",
+                "as": "average"
+              },
+              {
+                "op": "max",
+                "field": "rate_now",
+                "as": "now"
+              }
+            ],
+            "groupby": [
+              "region"
+            ]
+          },
+          {
+            "calculate": "'Average since 1978'",
+            "as": "key_average"
+          },
+          {
+            "calculate": "'Latest month'",
+            "as": "key_now"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "region",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "average",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "labelLimit": 220,
+              "ticks": false,
+              "domain": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 3,
+              "color": "#d6d9de"
+            },
+            "encoding": {
+              "x": {
+                "field": "now",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    8.2
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Unemployed, % of the labour force",
+                  "values": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ],
+                  "format": "d"
+                }
+              },
+              "x2": {
+                "field": "average"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 110,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "average",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    8.2
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Unemployed, % of the labour force",
+                  "values": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ],
+                  "format": "d"
+                }
+              },
+              "color": {
+                "field": "key_average",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Average since 1978",
+                    "Latest month"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "region",
+                  "type": "nominal",
+                  "title": "Place"
+                },
+                {
+                  "field": "average",
+                  "type": "quantitative",
+                  "title": "Average since 1978, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "now",
+                  "type": "quantitative",
+                  "title": "Latest month, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 110,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "now",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    8.2
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Unemployed, % of the labour force",
+                  "values": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ],
+                  "format": "d"
+                }
+              },
+              "color": {
+                "field": "key_now",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "region",
+                  "type": "nominal",
+                  "title": "Place"
+                },
+                {
+                  "field": "average",
+                  "type": "quantitative",
+                  "title": "Average since 1978, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "now",
+                  "type": "quantitative",
+                  "title": "Latest month, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 10,
+              "fontSize": 12,
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "x": {
+                "field": "average",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    8.2
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Unemployed, % of the labour force",
+                  "values": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ],
+                  "format": "d"
+                }
+              },
+              "text": {
+                "field": "average",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "now",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    8.2
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Unemployed, % of the labour force",
+                  "values": [
+                    0,
+                    2,
+                    4,
+                    6,
+                    8
+                  ],
+                  "format": "d"
+                }
+              },
+              "text": {
+                "field": "now",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
