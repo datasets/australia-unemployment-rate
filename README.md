@@ -1,10 +1,10 @@
-Australia's unemployment rate was 4.8% in November 2026. That is up from 3.4% in October 2022, the lowest since monthly records began in February 1978, and less than half the peak of 11.2% in December 1992. This dataset has the monthly unemployment and participation rates for Australia, every state and territory, and men and women, from the Australian Bureau of Statistics (ABS).
+Australia's unemployment rate was 4.8% in November 2026. That is up from 3.4% in October 2022, the lowest since monthly records began in February 1978, and less than half the peak of 11.2% in December 1992. This dataset has the monthly unemployment and participation rates for Australia, every state and territory, and men and women, from the Australian Bureau of Statistics (ABS). National figures quoted here are seasonally adjusted.
 
 ## What stands out
 
 - **Unemployment is rising again.** October 2026's 4.9% was the highest since October 2021, and November's 4.8% is half a point up on a year earlier.
 - **The pandemic spike was sharp and short.** The rate went from 5.2% in March 2020 to 7.4% in June, and was down to 4.2% by December 2021. The ABS counted people paid through the JobKeeper wage subsidy as employed, even if they had no work to do.
-- **The states have converged.** In February 1999 the trend rate was 9.7% in Tasmania and 3.3% in the Northern Territory, a gap of 6.4 points. In November 2026 the gap between the highest (Tasmania, 5.4%) and the lowest (the Australian Capital Territory, 4.2%) was 1.2 points.
+- **The states have converged.** In February 1999 the trend rate was 9.7% in Tasmania and 3.3% in the Northern Territory, a gap of 6.4 points, the widest on record. In November 2026 the trend gap between the highest (Tasmania, 5.4%) and the lowest (the Australian Capital Territory, 4.2%) was 1.2 points, up from a low of 0.5 in early 2024.
 - **Many more women are in the workforce.** 63% of women were working or looking for work in November 2026, against 43.5% in February 1978. For men the share fell from 79.5% to 70%.
 
 ## Data

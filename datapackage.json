@@ -1,7 +1,7 @@
 {
   "name": "australia-unemployment-rate",
   "title": "Australia Unemployment Rate by State since 1978",
-  "description": "Unemployment in Australia fell to 3.4% in October 2022, the lowest since monthly records began in 1978 and less than a third of its 11.2% peak in 1992. Monthly unemployment and participation rates for the country, each state and territory, and men and women.",
+  "description": "Unemployment in Australia fell to 3.4% in October 2022, the lowest since monthly records began in 1978 and less than a third of its 11.2% peak in 1992. Monthly unemployment and participation rates for the country, by state and territory, and for men and women nationally.",
   "keywords": [
     "australia unemployment rate",
     "unemployment rate by state australia",
@@ -190,7 +190,7 @@
     {
       "name": "unemployment-since-1978",
       "title": "Australia's unemployment rate peaked at 11.2% in 1992 and fell to a low of 3.4% in 2022",
-      "description": "Share of the labour force out of work each month since February 1978, seasonally adjusted. Dots mark the peak, the low, the worst month of 2020 and the latest month.",
+      "description": "Share of the labour force out of work each month since February 1978, seasonally adjusted. Dots mark the peak, the low, the 2020 high (first reached in June) and the latest month.",
       "resources": [
         "national"
       ],
